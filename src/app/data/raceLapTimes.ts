@@ -45,7 +45,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Miami, USA",
     date: "2026-05-01 to 2026-05-03",
     circuit: "Miami International Autodrome",
-    winner: "TBD",
+    winner: "Kimi Antonelli",
     fastestLap: "TBD",
   },
   {
@@ -55,7 +55,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Montreal, Canada",
     date: "2026-05-24",
     circuit: "Circuit Gilles Villeneuve",
-    winner: "TBD",
+    winner: "Kimi Antonelli",
     fastestLap: "TBD",
   },
   {
@@ -65,7 +65,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Monte Carlo, Monaco",
     date: "2026-06-07",
     circuit: "Circuit de Monaco",
-    winner: "TBD",
+    winner: "Kimi Antonelli",
     fastestLap: "TBD",
   },
   {
@@ -75,7 +75,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Barcelona, Spain",
     date: "2026-06-14",
     circuit: "Circuit de Barcelona-Catalunya",
-    winner: "TBD",
+    winner: "Lewis Hamilton",
     fastestLap: "TBD",
   },
   {
@@ -85,7 +85,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Spielberg, Austria",
     date: "2026-06-28",
     circuit: "Red Bull Ring",
-    winner: "TBD",
+    winner: "George Russell",
     fastestLap: "TBD",
   },
   {
@@ -95,7 +95,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Silverstone, UK",
     date: "2026-07-05",
     circuit: "Silverstone Circuit",
-    winner: "TBD",
+    winner: "Charles Leclerc",
     fastestLap: "TBD",
   },
   {
@@ -105,7 +105,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Spa, Belgium",
     date: "2026-07-19",
     circuit: "Circuit de Spa-Francorchamps",
-    winner: "TBD",
+    winner: "Kimi Antonelli",
     fastestLap: "TBD",
   },
   {
@@ -115,7 +115,7 @@ export const raceCatalog: RaceMetadata[] = raceMetadataArraySchema.parse([
     country: "Budapest, Hungary",
     date: "2026-07-26",
     circuit: "Hungaroring",
-    winner: "TBD",
+    winner: "Lando Norris",
     fastestLap: "TBD",
   },
   {

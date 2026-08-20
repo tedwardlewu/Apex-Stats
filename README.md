@@ -1,5 +1,4 @@
 # Apex Stats
-### Live Demo on Render: https://apex-stats.onrender.com/
 
 Apex Stats is a Formula 1 analytics dashboard built with React, TypeScript, and Vite.
 
@@ -39,6 +38,38 @@ npm run dev
 
 - `npm run dev` - start the local development server
 - `npm run build` - create the production build in `dist/`
+- `npm run preview` - serve the production build locally
+
+## Deployment
+
+The app is a static Vite single-page app. It does not require a Node server in production, so any static host with SPA rewrites will work.
+
+### Render
+
+The existing Render blueprint is kept in `render.yaml`.
+
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
+- Rewrite: `/* -> /index.html`
+
+### Vercel
+
+This repo now includes `vercel.json` for a direct Vercel import.
+
+- Framework preset: `Vite`
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA rewrite included in config
+
+### Netlify
+
+This repo now includes `netlify.toml` for Netlify deploys.
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- SPA redirect included in config
+
+If Render is unavailable, Vercel or Netlify can host the same build without code changes.
 
 ## Data Source (Current State)
 

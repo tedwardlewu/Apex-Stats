@@ -4,6 +4,20 @@ export type { NewsItem } from "./schemas";
 
 export const newsItems: NewsItem[] = newsItemArraySchema.parse([
   {
+    id: "sainz-williams",
+    fileName: "Sainz Williams.avif",
+    fileNames: ["Sainz Williams.avif"],
+    title: "Caros Sainz Signs Multi-Year contract with Williams Racing",
+    description: "Carlos Sainz, putting his faith in Williams, have sign a multi-year contract with the British Team after a not so successful first half of the season as the team aim to bounce back from their struggles and make progress towards their goal of competing at the front of the field.",
+  },
+  {
+    id: "yuki-f1-return",
+    fileName: "Yuki Return.png",
+    fileNames: ["Yuki Return.png", "Lawson Replace.jpg"],
+    title: "Yuki Tsunoda returns to race for Racing Bulls at the Dutch GP as Lawson replaces Hadjar at Redbull ",
+    description: "Yuki Tsunoda returns with Racing Bulls for the Dutch Grand Prix at Zandvoort, while Liam Lawson steps in at Red Bull after Isack Hadjar suffered a wrist injury. The reshuffle adds immediate pressure to both teams heading into a crucial late-summer race weekend.",
+  },
+  {
     id: "stroll-gt3-debut",
     fileName: "Stroll GT3.jpg",
     fileNames: ["Stroll GT3 1.webp", "Stroll GT3.jpg"],
@@ -134,4 +148,6 @@ export const newsItems: NewsItem[] = newsItemArraySchema.parse([
     title: "Podium at the Chinese GP",
     description: "Three Mercedes drivers on the podium at the Chinese GP, Toto must be very happy.",
   },
+
+  
 ]);

@@ -139,7 +139,6 @@ export function AnimatedStatsCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      whileHover={{ scale: 1.015, y: -2 }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
       className={`group relative cursor-pointer overflow-hidden rounded-[16px] border p-6 transition duration-200 ${

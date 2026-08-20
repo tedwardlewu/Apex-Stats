@@ -45,9 +45,10 @@ interface DriverCardProps {
   onSelect?: (driver: Driver) => void;
   showImage?: boolean;
   showTeam?: boolean;
+  disableHoverAnimation?: boolean;
 }
 
-export function DriverCard({ driver, rank, isSelected, onSelect, showImage = true, showTeam = true }: DriverCardProps) {
+export function DriverCard({ driver, rank, isSelected, onSelect, showImage = true, showTeam = true, disableHoverAnimation = false }: DriverCardProps) {
   const { memeify } = useMemeify();
   const displayName = getDriverDisplayName(driver.name, memeify);
   const backgroundImage = encodeURI(getDriverBackgroundImage(driver.name, driver.image));
@@ -55,13 +56,14 @@ export function DriverCard({ driver, rank, isSelected, onSelect, showImage = tru
   const backgroundSize = getDriverBackgroundSize(driver.name);
   const teamLogo = TEAM_LOGO_IMAGES[driver.team] ?? "";
   const teamColor = TEAM_COLORS[driver.team] ?? "#64748b";
+  const hoverAnimationClass = disableHoverAnimation ? "" : "hover:-translate-y-1 hover:shadow-lg";
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: rank * 0.05 }}
-      className={`relative cursor-pointer overflow-hidden rounded-lg border-2 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-slate-900 ${
+      className={`relative cursor-pointer overflow-hidden rounded-lg border-2 bg-white p-6 shadow-sm transition-all dark:bg-slate-900 ${hoverAnimationClass} ${
         isSelected
           ? 'border-blue-500 ring-2 ring-blue-200 dark:ring-blue-900/70'
           : 'border-gray-200/90 dark:border-slate-700'

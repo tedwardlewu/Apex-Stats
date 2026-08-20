@@ -46,6 +46,24 @@ export function ConsistencyTable({ compact = false }: { compact?: boolean }) {
       <div className="border-b border-slate-200/70 p-5 dark:border-slate-700/70">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Driver Consistency Score</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Average result quality and week-to-week stability, shown in a tighter table.</p>
+        <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50/90 p-3 dark:border-slate-700/70 dark:bg-slate-950/40">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">How It Is Calculated</p>
+          <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">
+            <span className="font-semibold">Consistency Score</span> = quality score - stability penalty
+          </p>
+          <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
+            <span className="font-semibold">Quality score</span> = 100 - (((average finish position - 1) / 19) × 65)
+          </p>
+          <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
+            <span className="font-semibold">Stability penalty</span> = the smaller of 28, or position spread × 9
+          </p>
+          <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
+            <span className="font-semibold">Position spread</span> = square root of the average squared gap between each finish position and the driver's average finish position
+          </p>
+          <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+            Better average finishing positions raise the score, while larger race-to-race swings reduce it. The spread penalty is capped at 28 points.
+          </p>
+        </div>
       </div>
       <div className="p-4">
         <div className="overflow-x-auto">

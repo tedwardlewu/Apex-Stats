@@ -66,6 +66,8 @@ export function Header() {
   const { memeify, toggleMemeify } = useMemeify();
   const { selectedSeason } = useFilters();
   const upcomingRace = upcomingRaceBySeason[selectedSeason];
+  const upcomingRaceBanner = upcomingRace?.bannerImage ?? "/Media/Background.jpg";
+  const upcomingRaceBannerPosition = upcomingRace?.bannerImagePosition ?? "center";
   const [countdown, setCountdown] = useState(
     upcomingRace ? formatCountdown(upcomingRace.date) : "Calendar pending",
   );
@@ -156,9 +158,9 @@ export function Header() {
             className="mt-4 rounded-2xl border border-white/25 px-5 py-4 backdrop-blur-sm"
             style={{
               backgroundImage:
-                'linear-gradient(90deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.4) 52%, rgba(15, 23, 42, 0.28) 100%), url("/Race Backgrounds/Miami.avif")',
+                `linear-gradient(90deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.4) 52%, rgba(15, 23, 42, 0.28) 100%), url("${encodeURI(upcomingRaceBanner)}")`,
               backgroundSize: "cover",
-              backgroundPosition: "center 65%",
+              backgroundPosition: upcomingRaceBannerPosition,
             }}
           >
             <div className="flex items-center gap-2">
