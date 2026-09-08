@@ -239,7 +239,7 @@ export default function App() {
                 <ChampionshipSnapshot onViewDetails={() => setActiveTab("standings")} />
                 <DriverQualitiesGrid
                   title="Driver qualities"
-                  description="Quick read on the strongest, weakest, most consistent, and most reliable performers in the current filtered view."
+                  description="Quick read on the points leader, teammate gaps, consistency, and reliability in the current filtered view."
                   compact
                 />
                 <div className="mb-8 mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
@@ -341,7 +341,7 @@ export default function App() {
                   </div>
                 </div>
                 <div id="analytics-graphs" className="mt-8 scroll-mt-24">
-                  <GraphsSection />
+                  <GraphsSection showHeader={false} />
                 </div>
                 <div id="analytics-consistency" className="mt-8 scroll-mt-24">
                   <ConsistencyTable />

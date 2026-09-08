@@ -38,9 +38,14 @@ function getRaceCountryFlag(country: string) {
   return countryFlagByKeyword.find((entry) => normalized.includes(entry.keyword));
 }
 
-function formatCountdown(targetDate: string) {
+function getRaceStartTimestamp(targetDate: string, startTime?: string) {
+  const time = startTime ?? "00:00";
+  return new Date(`${targetDate}T${time}:00`).getTime();
+}
+
+function formatCountdown(targetDate: string, startTime?: string) {
   const now = Date.now();
-  const target = new Date(`${targetDate}T00:00:00`).getTime();
+  const target = getRaceStartTimestamp(targetDate, startTime);
   const diff = target - now;
 
   if (diff <= 0) {
@@ -54,12 +59,17 @@ function formatCountdown(targetDate: string) {
   return `${days}d ${hours}h`;
 }
 
-function formatRaceDate(date: string) {
-  return new Date(date).toLocaleDateString("en-GB", {
-    day: "numeric",
+function formatRaceDate(date: string, startTime?: string) {
+  const timestamp = getRaceStartTimestamp(date, startTime);
+
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
     month: "short",
+    day: "numeric",
     year: "numeric",
-  });
+    hour: startTime ? "numeric" : undefined,
+    minute: startTime ? "2-digit" : undefined,
+  }).format(timestamp);
 }
 
 export function Header() {
@@ -69,7 +79,7 @@ export function Header() {
   const upcomingRaceBanner = upcomingRace?.bannerImage ?? "/Media/Background.jpg";
   const upcomingRaceBannerPosition = upcomingRace?.bannerImagePosition ?? "center";
   const [countdown, setCountdown] = useState(
-    upcomingRace ? formatCountdown(upcomingRace.date) : "Calendar pending",
+    upcomingRace ? formatCountdown(upcomingRace.date, upcomingRace.startTime) : "Calendar pending",
   );
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") {
@@ -93,10 +103,10 @@ export function Header() {
       return;
     }
 
-    setCountdown(formatCountdown(upcomingRace.date));
+    setCountdown(formatCountdown(upcomingRace.date, upcomingRace.startTime));
 
     const interval = window.setInterval(() => {
-      setCountdown(formatCountdown(upcomingRace.date));
+      setCountdown(formatCountdown(upcomingRace.date, upcomingRace.startTime));
     }, 60000);
 
     return () => {
@@ -177,7 +187,7 @@ export function Header() {
               {upcomingRace.name} · {countdown}
             </h2>
             <p className="mt-1 text-sm text-red-100">
-              {upcomingRace.circuit}, {upcomingRace.country} · {formatRaceDate(upcomingRace.date)}
+              {upcomingRace.circuit}, {upcomingRace.country} · {formatRaceDate(upcomingRace.date, upcomingRace.startTime)}
             </p>
           </div>
         ) : null}

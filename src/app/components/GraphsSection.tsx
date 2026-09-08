@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "./ui/select";
 import { useFilters } from "../contexts/FilterContext";
 import { useMemeify } from "../contexts/MemeifyContext";
 import * as api from "../services/api";
@@ -24,7 +25,7 @@ interface DriverStats {
   points: number;
   wins: number;
   podiums: number;
-  debutSeason: number;
+  debutSeason?: number;
   image?: string;
 }
 
@@ -1019,17 +1020,26 @@ export function GraphsSection({
               <p className="text-sm text-slate-600 dark:text-slate-300">Round-by-round result trace with points gained labels.</p>
             </div>
           </div>
-          <select
-            value={selectedDriverName}
-            onChange={(event) => setSelectedDriverName(event.target.value)}
-            className="min-w-[13rem] rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 outline-none transition focus:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-          >
-            {selectableDrivers.map((driver) => (
-              <option key={driver.id} value={driver.name}>
-                {driver.name}
-              </option>
-            ))}
-          </select>
+          <div className="w-full lg:w-[18rem]">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+              Choose driver
+            </p>
+            <Select value={selectedDriverName} onValueChange={setSelectedDriverName}>
+              <SelectTrigger className="h-auto min-h-11 rounded-[12px] border-slate-200 bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                <SelectValue placeholder="Select a driver" />
+              </SelectTrigger>
+              <SelectContent className="max-h-80 rounded-[12px] border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
+                <SelectGroup>
+                  <SelectLabel>Available drivers</SelectLabel>
+                  {selectableDrivers.map((driver) => (
+                    <SelectItem key={driver.id} value={driver.name}>
+                      {`${getDriverDisplayName(driver.name, memeify)} · ${driver.team}`}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         <div className="min-h-0 flex-1">

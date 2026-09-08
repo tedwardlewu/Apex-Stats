@@ -4,6 +4,34 @@ export type { NewsItem } from "./schemas";
 
 export const newsItems: NewsItem[] = newsItemArraySchema.parse([
   {
+    id: "bernie-portugal-airport-2026",
+    fileName: "Media/Bernie.jpg",
+    title: "Bernie Ecclestone stopped at Portugal airport",
+    category: "Outside the Track",
+    description: "Bernie Ecclestone was stopped at an airport in Portugal after authorities found a shotgun in his luggage. The incident quickly became a major off-track talking point away from the Monza weekend.",
+  },
+  {
+    id: "kimi-monza-win-2026",
+    fileName: "Media/Kimi Italy.webp",
+    title: "Kimi Antonelli wins the Italian Grand Prix at Monza",
+    category: "Race",
+    description: "Kimi Antonelli took victory at Monza, becoming the first Italian driver to win the Italian Grand Prix at the circuit in more than 60 years. The Mercedes driver controlled the race in front of the tifosi and added another landmark moment to his breakout 2026 season.",
+  },
+  {
+    id: "leclerc-monza-crash-2026",
+    fileName: "Media/60G Crash.webp",
+    title: "Charles Leclerc suffers heavy 60G crash at Monza",
+    category: "Race",
+    description: "Charles Leclerc suffered a heavy 60G crash on lap two of the Italian Grand Prix at Monza. Ferrari are monitoring the aftermath closely, with concern around potential vision issues following the impact.",
+  },
+  {
+    id: "gasly-monza-pole-2026",
+    fileName: "Media/Gasly Pole.webp",
+    title: "Pierre Gasly claims his first career pole at Monza",
+    category: "Race",
+    description: "Pierre Gasly secured the first pole position of his Formula 1 career at Monza, at the same venue where he previously scored his maiden Grand Prix win. The result gave Alpine a major qualifying high point heading into one of the fastest weekends of the season.",
+  },
+  {
     id: "sainz-williams",
     fileName: "Sainz Williams.avif",
     fileNames: ["Sainz Williams.avif"],

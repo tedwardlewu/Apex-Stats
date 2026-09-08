@@ -63,6 +63,9 @@ export function ConsistencyTable({ compact = false }: { compact?: boolean }) {
           <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
             Better average finishing positions raise the score, while larger race-to-race swings reduce it. The spread penalty is capped at 28 points.
           </p>
+          <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+            Classified finish positions are used for this score. DNFs and DNS entries are handled separately in the reliability cards instead of being folded into the average-finish formula.
+          </p>
         </div>
       </div>
       <div className="p-4">

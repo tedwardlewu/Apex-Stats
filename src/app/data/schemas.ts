@@ -94,6 +94,7 @@ export const newsItemSchema = z.object({
   fileNames: z.array(nonEmptyStringSchema).optional(),
   title: nonEmptyStringSchema,
   description: nonEmptyStringSchema,
+  category: nonEmptyStringSchema.optional(),
   objectPosition: nonEmptyStringSchema.optional(),
   objectFit: nonEmptyStringSchema.optional(),
 });
@@ -121,6 +122,7 @@ export const upcomingRaceContextSchema = z.object({
   country: nonEmptyStringSchema,
   circuit: nonEmptyStringSchema,
   date: z.string().date(),
+  startTime: nonEmptyStringSchema.optional(),
   bannerImage: nonEmptyStringSchema.optional(),
   bannerImagePosition: nonEmptyStringSchema.optional(),
   summary: nonEmptyStringSchema,

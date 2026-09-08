@@ -463,9 +463,14 @@ export function DriverQualitiesGrid({
         }
 
         const standingsExpectationRows = calculateStandingsExpectationRows(nextDrivers, selectedSeason);
+        const hasBroadPaceCoverage = lapCoverageCount >= Math.max(5, Math.ceil(completedRaceCount * 0.5));
         const bestDriver = teammateAdjustedRows[0] ?? null;
-        const mostExceeding = expectationRows[0] ?? standingsExpectationRows[0] ?? null;
-        const mostFailing = expectationRows[expectationRows.length - 1] ?? standingsExpectationRows[standingsExpectationRows.length - 1] ?? null;
+        const mostExceeding = hasBroadPaceCoverage
+          ? expectationRows[0] ?? standingsExpectationRows[0] ?? null
+          : standingsExpectationRows[0] ?? expectationRows[0] ?? null;
+        const mostFailing = hasBroadPaceCoverage
+          ? expectationRows[expectationRows.length - 1] ?? standingsExpectationRows[standingsExpectationRows.length - 1] ?? null
+          : standingsExpectationRows[standingsExpectationRows.length - 1] ?? expectationRows[expectationRows.length - 1] ?? null;
         const mostReliableFinisher = finisherRows[0] ?? null;
         const leastReliableFinisher = [...finisherRows].sort((a, b) => b.dnfs - a.dnfs || a.finishes - b.finishes || a.driver.points - b.driver.points)[0] ?? null;
 
@@ -477,17 +482,19 @@ export function DriverQualitiesGrid({
 
         setAnalysisHighlights([
           {
-            label: "Best driver",
-            value: bestDriver?.driverName ?? pointsLeader?.name ?? "Not enough data",
-            subtext: bestDriver
+            label: hasBroadPaceCoverage ? "Best pace sample" : "Points leader",
+            value: hasBroadPaceCoverage ? (bestDriver?.driverName ?? pointsLeader?.name ?? "Not enough data") : (pointsLeader?.name ?? "Not enough data"),
+            subtext: hasBroadPaceCoverage && bestDriver
               ? `${formatSignedValue(bestDriver.tapRaw)} teammate-adjusted pace across ${lapCoverageCount} pace ${lapCoverageCount === 1 ? "file" : "files"}`
               : pointsLeader
-                ? `${pointsLeader.points} pts · ${pointsLeader.wins} wins`
+                ? `${pointsLeader.points} pts · ${pointsLeader.wins} wins · ${pointsLeader.podiums} podiums`
                 : "No current standings data",
-            driver: nextDrivers.find((driver) => driver.name === bestDriver?.driverName) ?? pointsLeader ?? null,
+            driver: hasBroadPaceCoverage
+              ? nextDrivers.find((driver) => driver.name === bestDriver?.driverName) ?? pointsLeader ?? null
+              : pointsLeader ?? null,
           },
           {
-            label: "Worst driver",
+            label: "Largest teammate deficit",
             value: worstDriverGap?.trailingDriver.name ?? "No data",
             subtext: worstDriverGap
               ? `${worstDriverGap.pointsGap} pts behind ${worstDriverGap.leadingDriver.name}`
@@ -511,23 +518,27 @@ export function DriverQualitiesGrid({
             driver: nextDrivers.find((driver) => driver.name === leastConsistent?.driver) ?? null,
           },
           {
-            label: "Most exceeding",
+            label: hasBroadPaceCoverage ? "Most exceeding pace" : "Best team share",
             value: mostExceeding?.driverName ?? "Not enough data",
             subtext: mostExceeding
-              ? `${formatSignedValue(mostExceeding.pureDriverIndex)} expectation delta${lapCoverageCount > 0 ? ` across ${lapCoverageCount} pace ${lapCoverageCount === 1 ? "file" : "files"}` : " from current teammate share"}`
+              ? hasBroadPaceCoverage
+                ? `${formatSignedValue(mostExceeding.pureDriverIndex)} expectation delta across ${lapCoverageCount} pace ${lapCoverageCount === 1 ? "file" : "files"}`
+                : `${formatSignedValue(mostExceeding.pureDriverIndex)} share delta versus experience-adjusted teammate expectation`
               : "No usable pace or teammate-share data",
             driver: nextDrivers.find((driver) => driver.name === mostExceeding?.driverName) ?? null,
           },
           {
-            label: "Most failing",
+            label: hasBroadPaceCoverage ? "Most failing pace" : "Largest team-share deficit",
             value: mostFailing?.driverName ?? "Not enough data",
             subtext: mostFailing
-              ? `${formatSignedValue(mostFailing.pureDriverIndex)} expectation delta${lapCoverageCount > 0 ? ` across ${lapCoverageCount} pace ${lapCoverageCount === 1 ? "file" : "files"}` : " from current teammate share"}`
+              ? hasBroadPaceCoverage
+                ? `${formatSignedValue(mostFailing.pureDriverIndex)} expectation delta across ${lapCoverageCount} pace ${lapCoverageCount === 1 ? "file" : "files"}`
+                : `${formatSignedValue(mostFailing.pureDriverIndex)} share delta versus experience-adjusted teammate expectation`
               : "No usable pace or teammate-share data",
             driver: nextDrivers.find((driver) => driver.name === mostFailing?.driverName) ?? null,
           },
           {
-            label: "Most race finisher",
+            label: "Most reliable finisher",
             value: mostReliableFinisher?.driver.name ?? "Not enough data",
             subtext: mostReliableFinisher
               ? `${mostReliableFinisher.finishes} finishes · ${mostReliableFinisher.dnfs} DNFs across ${resultsCoverageCount} tracked race${resultsCoverageCount === 1 ? "" : "s"}`
@@ -535,7 +546,7 @@ export function DriverQualitiesGrid({
             driver: mostReliableFinisher?.driver ?? null,
           },
           {
-            label: "Least race finisher",
+            label: "Least reliable finisher",
             value: leastReliableFinisher?.driver.name ?? "Not enough data",
             subtext: leastReliableFinisher
               ? `${leastReliableFinisher.dnfs} DNFs · ${leastReliableFinisher.finishes} finishes across ${resultsCoverageCount} tracked race${resultsCoverageCount === 1 ? "" : "s"}`
@@ -569,7 +580,7 @@ export function DriverQualitiesGrid({
             </span>
           </div>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-            Highlights use the best live source available: standings for field context, tracked race sheets for consistency and finishing, and tracked lap files for pace-driven expectation reads.
+            Highlights use the best live source available: standings for field context, classified race sheets for consistency and finishing, and tracked lap files for pace-driven reads when coverage is broad enough.
           </p>
         </div>
       ) : null}

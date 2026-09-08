@@ -302,7 +302,7 @@ export function NextRacePrediction() {
           <div className="rounded-[14px] border border-slate-200/70 bg-slate-50 px-5 py-4 text-sm text-slate-600 dark:border-slate-700/70 dark:bg-slate-900 dark:text-slate-300">
             <p className="font-semibold text-slate-900 dark:text-slate-100">{upcomingRace.name}</p>
             <p>{upcomingRace.circuit}</p>
-            <p>{upcomingRace.country} · {formatRaceDate(upcomingRace.date)}</p>
+            <p>{upcomingRace.country} · {formatRaceDate(upcomingRace.date, upcomingRace.startTime)}</p>
           </div>
         </div>
       </div>

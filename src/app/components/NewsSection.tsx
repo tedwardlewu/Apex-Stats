@@ -16,10 +16,22 @@ const categoryKeywords: Array<{ label: string; keywords: string[] }> = [
 ];
 
 function toPublicImagePath(fileName: string) {
+  if (fileName.startsWith("/")) {
+    return fileName;
+  }
+
+  if (fileName.includes("/")) {
+    return `/${fileName.split("/").map(encodeURIComponent).join("/")}`;
+  }
+
   return `/News/${encodeURIComponent(fileName)}`;
 }
 
-function getCategory(title: string, description: string) {
+function getCategory(title: string, description: string, category?: string) {
+  if (category) {
+    return category;
+  }
+
   const text = `${title} ${description}`.toLowerCase();
   const match = categoryKeywords.find((entry) =>
     entry.keywords.some((keyword) => text.includes(keyword))
@@ -72,7 +84,7 @@ export function NewsSection() {
           ...item,
           imageSrc: imageSrcs[0],
           imageSrcs,
-          category: getCategory(item.title, item.description),
+          category: getCategory(item.title, item.description, item.category),
         };
       }),
     []
