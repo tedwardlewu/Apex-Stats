@@ -89,7 +89,7 @@ const mockDrivers2026 = driverArraySchema.parse([
   { id: 19, name: "Esteban Ocon", number: 31, team: "Haas F1 Team", nationality: "France", age: 29, points: 3, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Ocon.avif" },
   { id: 11, name: "Nico Hulkenberg", number: 27, team: "Audi", nationality: "Germany", age: 38, points: 6, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Hulkenburg.avif" },
   { id: 9, name: "Fernando Alonso", number: 14, team: "Aston Martin", nationality: "Spain", age: 44, points: 3, wins: 0, podiums: 0, championships: 2, image: "/Driver Images/Alonso.avif" },
-  { id: 23, name: "Yuki Tsunoda", number: 22, team: "Racing Bulls", nationality: "Japan", age: 26, points: 1, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Isack.avif" },
+    { id: 23, name: "Yuki Tsunoda", number: 22, team: "Racing Bulls", nationality: "Japan", age: 26, points: 1, wins: 0, podiums: 0, championships: 0, image: "/Drivers 2025/Yuki.avif" },
   { id: 10, name: "Lance Stroll", number: 18, team: "Aston Martin", nationality: "Canada", age: 27, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Stroll.avif" },
   { id: 22, name: "Valtteri Bottas", number: 77, team: "Cadillac", nationality: "Finland", age: 36, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Bottas.avif" },
   { id: 21, name: "Sergio Perez", number: 11, team: "Cadillac", nationality: "Mexico", age: 36, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Perez.avif" },

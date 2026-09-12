@@ -11,7 +11,14 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-7Y3JMQPXKT');
+        gtag('config', 'G-7Y3JMQPXKT', {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+          cookie_domain: 'auto',
+          send_page_view: true,
+          transport_type: 'beacon'
+        });
       </script>
     </head>
 
