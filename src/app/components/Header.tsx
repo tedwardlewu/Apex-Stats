@@ -78,6 +78,7 @@ export function Header() {
   const upcomingRace = upcomingRaceBySeason[selectedSeason];
   const upcomingRaceBanner = upcomingRace?.bannerImage ?? "/Media/Background.jpg";
   const upcomingRaceBannerPosition = upcomingRace?.bannerImagePosition ?? "center";
+  const upcomingRaceBannerSize = upcomingRace?.bannerImageSize ?? "cover";
   const [countdown, setCountdown] = useState(
     upcomingRace ? formatCountdown(upcomingRace.date, upcomingRace.startTime) : "Calendar pending",
   );
@@ -169,8 +170,9 @@ export function Header() {
             style={{
               backgroundImage:
                 `linear-gradient(90deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.4) 52%, rgba(15, 23, 42, 0.28) 100%), url("${encodeURI(upcomingRaceBanner)}")`,
-              backgroundSize: "cover",
+              backgroundSize: upcomingRaceBannerSize,
               backgroundPosition: upcomingRaceBannerPosition,
+              backgroundRepeat: "no-repeat",
             }}
           >
             <div className="flex items-center gap-2">

@@ -4,6 +4,20 @@ export type { NewsItem } from "./schemas";
 
 export const newsItems: NewsItem[] = newsItemArraySchema.parse([
   {
+    id: "kimi-madring-win-2026",
+    fileName: "Media/Kimi Spain.jpg",
+    category: "Race",
+    title: "Kimi Antonelli wins the Spanish Grand Prix at Madring",
+    description: "Kimi Antonelli delivered another statement win in Madrid, controlling the Spanish Grand Prix at Madring under sustained pressure and extending Mercedes' momentum deep into the 2026 season. The victory adds another headline result to Antonelli's title charge and underlines how complete his race craft has become this year.",
+  },
+  {
+    id: "max-madring-p2-2026",
+    fileName: "Media/Max Spain.jpg",
+    category: "Race",
+    title: "Max Verstappen takes a defiant P2 at Madring",
+    description: "Max Verstappen held on for second at the Spanish Grand Prix with a relentless drive under heavy late-race pressure from Lando Norris. Even against a quicker McLaren package on paper, Verstappen extracted everything from the Red Bull and turned P2 into one of his sharpest performances of the season.",
+  },
+  {
     id: "bernie-portugal-airport-2026",
     fileName: "Media/Bernie.jpg",
     title: "Bernie Ecclestone stopped at Portugal airport",

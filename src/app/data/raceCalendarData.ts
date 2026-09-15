@@ -18,7 +18,7 @@ export const raceCalendar2026: CalendarRace[] = calendarRaceArraySchema.parse([
 	{ round: 13, name: "Hungarian Grand Prix",       circuit: "Hungaroring",                    location: "Budapest",       country: "Hungary",       startDate: "2026-07-26", endDate: "2026-07-26", sprintWeekend: true },
 	{ round: 14, name: "Dutch Grand Prix",           circuit: "Circuit Zandvoort",              location: "Zandvoort",      country: "Dutch",         startDate: "2026-08-23", endDate: "2026-08-23" },
 	{ round: 15, name: "Italian Grand Prix",         circuit: "Autodromo Nazionale Monza",      location: "Monza",          country: "Italy",         startDate: "2026-09-06", endDate: "2026-09-06", sprintWeekend: true },
-	{ round: 16, name: "Spanish Grand Prix",         circuit: "Circuit de Barcelona-Catalunya", location: "Barcelona",      country: "Spain",         startDate: "2026-09-13", endDate: "2026-09-13" },
+	{ round: 16, name: "Spanish Grand Prix",         circuit: "Madring",                        location: "Madrid",         country: "Spain",         startDate: "2026-09-13", endDate: "2026-09-13" },
 	{ round: 17, name: "Azerbaijan Grand Prix",      circuit: "Baku City Circuit",              location: "Baku",           country: "Azerbaijan",    startDate: "2026-09-26", endDate: "2026-09-26" },
 	{ round: 18, name: "Singapore Grand Prix",       circuit: "Marina Bay Street Circuit",      location: "Singapore",      country: "Singapore",     startDate: "2026-10-11", endDate: "2026-10-11", sprintWeekend: true },
 	{ round: 19, name: "United States Grand Prix",   circuit: "Circuit of the Americas",        location: "Austin",         country: "USA",           startDate: "2026-10-25", endDate: "2026-10-25" },

@@ -190,6 +190,9 @@ export function RaceResults() {
     } else if (race.season === "2026" && race.name === "Japanese Grand Prix") {
       winnerBackgroundImage = "/News/Kimi Japan Win.jpg";
     }
+    else if (race.season === "2026" && race.name === "Spanish Grand Prix") {
+      winnerBackgroundImage = "/News/Kimi Background.jpg";
+    }
     else if (race.season === "2025" && race.name === "Japanese Grand Prix") {
       winnerBackgroundImage = "/Driver Backgrounds/Max Japan.jpg";
     }

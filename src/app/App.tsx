@@ -197,7 +197,7 @@ export default function App() {
               { circuit: "Lusail International Circuit", country: "Qatar" },
               { circuit: "Jeddah Corniche Circuit", country: "Saudi Arabia" },
               { circuit: "Marina Bay Street Circuit", country: "Singapore" },
-              { circuit: "Circuit de Barcelona-Catalunya", country: "Spain" },
+              { circuit: "Madring", country: "Spain" },
               { circuit: "Circuit of the Americas", country: "USA" },
               { circuit: "Las Vegas Street Circuit", country: "USA" },
             ]}

@@ -125,6 +125,7 @@ export const upcomingRaceContextSchema = z.object({
   startTime: nonEmptyStringSchema.optional(),
   bannerImage: nonEmptyStringSchema.optional(),
   bannerImagePosition: nonEmptyStringSchema.optional(),
+  bannerImageSize: nonEmptyStringSchema.optional(),
   summary: nonEmptyStringSchema,
   modelFocus: nonEmptyStringSchema,
   teamBiases: z.record(nonEmptyStringSchema, z.number().positive()),
