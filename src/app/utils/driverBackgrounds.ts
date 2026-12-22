@@ -20,6 +20,8 @@ const driverBackgroundImages: Record<string, string> = {
   "nico hulkenberg": "/Driver Backgrounds/Nico.jpg",
   "esteban ocon": "/Driver Backgrounds/Ocon.avif",
   "oscar piastri": "/Driver Backgrounds/Oscar.avif",
+  "rafael camara": "/Driver Backgrounds/Camara.avif",
+  "ryo hirakawa": "/Driver Backgrounds/Ryo.avif",
   "sergio perez": "/Driver Backgrounds/Perez.png",
   "lance stroll": "/Driver Backgrounds/Stroll.jpg",
 };
