@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import * as api from "../services/api";
-import { raceBestLapTimes, raceCatalog } from "../data/raceLapTimes";
+import { raceBestLapTimes, raceCatalog, raceResultsById } from "../data/raceLapTimes";
 import { upcomingRaceBySeason } from "../data/upcomingRaceData";
 import { useFilters } from "../contexts/FilterContext";
 import { useMemeify } from "../contexts/MemeifyContext";
@@ -28,6 +28,7 @@ interface TeamStats {
 
 interface PredictionRow extends DriverStats {
   probability: number;
+  dnfProbability: number;
   score: number;
   teamColor: string;
   reasons: string[];
@@ -109,6 +110,85 @@ function buildRecentPaceScores(season: string) {
   return { latestRace, paceByDriver };
 }
 
+function buildRacePerformanceScores(season: string) {
+  const finishPositionsByDriver = new Map<string, number[]>();
+  const startsByDriver = new Map<string, number>();
+  const dnfsByDriver = new Map<string, number>();
+
+  raceCatalog
+    .filter((race) => race.season === season)
+    .forEach((race) => {
+      (raceResultsById[race.id] ?? []).forEach((entry) => {
+        const finishPosition = Number.parseInt(entry.positionLabel, 10);
+        const isDnf = entry.result === "DNF";
+        startsByDriver.set(entry.driverName, (startsByDriver.get(entry.driverName) ?? 0) + 1);
+
+        if (Number.isFinite(finishPosition) && !isDnf) {
+          const finishes = finishPositionsByDriver.get(entry.driverName) ?? [];
+          finishes.push(finishPosition);
+          finishPositionsByDriver.set(entry.driverName, finishes);
+        } else if (isDnf) {
+          dnfsByDriver.set(entry.driverName, (dnfsByDriver.get(entry.driverName) ?? 0) + 1);
+        }
+      });
+    });
+
+  const finishQualityByDriver = new Map<string, number>();
+  const reliabilityByDriver = new Map<string, number>();
+
+  startsByDriver.forEach((starts, driverName) => {
+    const finishes = finishPositionsByDriver.get(driverName) ?? [];
+    const averageFinish = finishes.length === 0
+      ? 20
+      : finishes.reduce((sum, position) => sum + position, 0) / finishes.length;
+    const finishQuality = clamp(1 - (averageFinish - 1) / 19);
+    const reliability = clamp(1 - (dnfsByDriver.get(driverName) ?? 0) / Math.max(1, starts));
+
+    finishQualityByDriver.set(driverName, finishQuality);
+    reliabilityByDriver.set(driverName, reliability);
+  });
+
+  return { finishQualityByDriver, reliabilityByDriver };
+}
+
+function buildDnfProbabilities(season: string) {
+  const seasonRaces = raceCatalog
+    .filter((race) => race.season === season)
+    .sort((left, right) => new Date(left.date).getTime() - new Date(right.date).getTime());
+  const recentRaceIds = new Set(seasonRaces.slice(-5).map((race) => race.id));
+  const seasonStats = new Map<string, { starts: number; dnfs: number }>();
+  const recentStats = new Map<string, { starts: number; dnfs: number }>();
+
+  seasonRaces.forEach((race) => {
+    (raceResultsById[race.id] ?? []).forEach((entry) => {
+      if (entry.result === "DNS") {
+        return;
+      }
+
+      const stats = seasonStats.get(entry.driverName) ?? { starts: 0, dnfs: 0 };
+      stats.starts += 1;
+      stats.dnfs += entry.result === "DNF" ? 1 : 0;
+      seasonStats.set(entry.driverName, stats);
+
+      if (recentRaceIds.has(race.id)) {
+        const recent = recentStats.get(entry.driverName) ?? { starts: 0, dnfs: 0 };
+        recent.starts += 1;
+        recent.dnfs += entry.result === "DNF" ? 1 : 0;
+        recentStats.set(entry.driverName, recent);
+      }
+    });
+  });
+
+  return new Map(Array.from(seasonStats, ([driverName, stats]) => {
+    const recent = recentStats.get(driverName) ?? { starts: 0, dnfs: 0 };
+    const seasonRate = (stats.dnfs + 1) / (stats.starts + 8);
+    const recentRate = (recent.dnfs + 0.5) / (recent.starts + 4);
+    const probability = clamp(seasonRate * 0.7 + recentRate * 0.3, 0.02, 0.6);
+
+    return [driverName, probability] as const;
+  }));
+}
+
 function buildReasons(values: {
   formScore: number;
   teamScore: number;
@@ -116,6 +196,8 @@ function buildReasons(values: {
   winScore: number;
   podiumScore: number;
   experienceScore: number;
+  finishQualityScore: number;
+  reliabilityScore: number;
 }) {
   const reasonPool = [
     { label: "strong season form", value: values.formScore },
@@ -124,6 +206,8 @@ function buildReasons(values: {
     { label: "win conversion", value: values.winScore },
     { label: "podium consistency", value: values.podiumScore },
     { label: "championship experience", value: values.experienceScore },
+    { label: "strong finishing record", value: values.finishQualityScore },
+    { label: "race reliability", value: values.reliabilityScore },
   ];
 
   return reasonPool
@@ -148,6 +232,8 @@ function buildPredictions(drivers: DriverStats[], teams: TeamStats[], season: st
   const teamPointMap = new Map(teams.map((team) => [team.name, team.points]));
   const teamColorMap = new Map(teams.map((team) => [team.name, team.color]));
   const { latestRace, paceByDriver } = buildRecentPaceScores(season);
+  const { finishQualityByDriver, reliabilityByDriver } = buildRacePerformanceScores(season);
+  const dnfProbabilityByDriver = buildDnfProbabilities(season);
 
   const scoredDrivers = drivers.map((driver) => {
     const formScore = normalise(driver.points, maxPoints);
@@ -156,16 +242,20 @@ function buildPredictions(drivers: DriverStats[], teams: TeamStats[], season: st
     const teamScore = normalise(teamPointMap.get(driver.team) ?? 0, maxTeamPoints);
     const experienceScore = normalise(Math.min(driver.championships, 4), Math.min(maxChampionships, 4) || 1);
     const paceScore = paceByDriver.get(driver.name) ?? 0.32;
+    const finishQualityScore = finishQualityByDriver.get(driver.name) ?? 0;
+    const reliabilityScore = reliabilityByDriver.get(driver.name) ?? 0;
     const trackBias = upcomingRace.teamBiases[driver.team] ?? 1;
     const winnerBoost = latestRace?.winner === driver.name ? 0.06 : 0;
     const fastLapBoost = latestRace?.fastestLap === driver.name ? 0.03 : 0;
     const baseScore = (
-      formScore * 0.34 +
-      winScore * 0.18 +
-      podiumScore * 0.16 +
-      teamScore * 0.16 +
-      paceScore * 0.11 +
-      experienceScore * 0.05 +
+      formScore * 0.24 +
+      winScore * 0.13 +
+      podiumScore * 0.13 +
+      teamScore * 0.12 +
+      paceScore * 0.1 +
+      experienceScore * 0.03 +
+      finishQualityScore * 0.17 +
+      reliabilityScore * 0.08 +
       winnerBoost +
       fastLapBoost
     ) * trackBias;
@@ -181,6 +271,8 @@ function buildPredictions(drivers: DriverStats[], teams: TeamStats[], season: st
         winScore,
         podiumScore,
         experienceScore,
+        finishQualityScore,
+        reliabilityScore,
       }),
     };
   });
@@ -192,6 +284,7 @@ function buildPredictions(drivers: DriverStats[], teams: TeamStats[], season: st
       score: entry.score,
       teamColor: entry.teamColor,
       reasons: entry.reasons,
+      dnfProbability: dnfProbabilityByDriver.get(entry.driver.name) ?? 0.05,
       probability: denominator === 0 ? 0 : (Math.exp(entry.score * 4) / denominator) * 100,
     }))
     .sort((left, right) => right.probability - left.probability);
@@ -391,6 +484,10 @@ export function NextRacePrediction() {
                           style={{ width: `${row.probability}%`, backgroundColor: row.teamColor }}
                         />
                       </div>
+                      <div className="mt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>Predicted DNF risk</span>
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">{(row.dnfProbability * 100).toFixed(1)}%</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -417,23 +514,23 @@ export function NextRacePrediction() {
             <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
               <div className="flex items-center justify-between rounded-[10px] bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
                 <span>Season points and current form</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">34%</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">24%</span>
               </div>
               <div className="flex items-center justify-between rounded-[10px] bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
                 <span>Wins and podium conversion</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">34%</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">26%</span>
               </div>
               <div className="flex items-center justify-between rounded-[10px] bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
                 <span>Constructor strength</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">16%</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">12%</span>
               </div>
               <div className="flex items-center justify-between rounded-[10px] bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
-                <span>Latest lap pace</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">11%</span>
+                <span>Finishing quality and reliability</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">25%</span>
               </div>
               <div className="flex items-center justify-between rounded-[10px] bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
-                <span>Championship experience</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">5%</span>
+                <span>Latest lap pace and championship experience</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">13%</span>
               </div>
             </div>
 
@@ -444,7 +541,7 @@ export function NextRacePrediction() {
                 <div>
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Driver score</p>
                   <p className="font-mono text-[13px] font-semibold text-slate-900 dark:text-slate-100">
-                    S<sub>i</sub> = (0.34F<sub>i</sub> + 0.18W<sub>i</sub> + 0.16P<sub>i</sub> + 0.16C<sub>i</sub> + 0.11L<sub>i</sub> + 0.05E<sub>i</sub> + B<sub>win,i</sub> + B<sub>fastlap,i</sub>) x T<sub>i</sub>
+                    S<sub>i</sub> = (0.24F<sub>i</sub> + 0.13W<sub>i</sub> + 0.13P<sub>i</sub> + 0.12C<sub>i</sub> + 0.10L<sub>i</sub> + 0.03E<sub>i</sub> + 0.17Q<sub>i</sub> + 0.08R<sub>i</sub> + B<sub>win,i</sub> + B<sub>fastlap,i</sub>) x T<sub>i</sub>
                   </p>
                 </div>
 
@@ -463,6 +560,16 @@ export function NextRacePrediction() {
                   </div>
                 </div>
 
+                <div>
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">DNF probability</p>
+                  <p className="font-mono text-[13px] font-semibold text-slate-900 dark:text-slate-100">
+                    P(DNF)<sub>i</sub> = 0.70 × season DNF rate + 0.30 × recent-five-race DNF rate
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300">
+                    Both rates are smoothed with a small prior and DNS entries are excluded, preventing a zero or one-race history from producing an unrealistic prediction.
+                  </p>
+                </div>
+
                 <div className="grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2">
                 <p><span className="font-semibold text-slate-900 dark:text-slate-100">F<sub>i</sub></span>: points/maxPoints</p>
                 <p><span className="font-semibold text-slate-900 dark:text-slate-100">W<sub>i</sub></span>: wins/maxWins</p>
@@ -470,14 +577,17 @@ export function NextRacePrediction() {
                 <p><span className="font-semibold text-slate-900 dark:text-slate-100">C<sub>i</sub></span>: teamPoints/maxTeamPoints</p>
                 <p><span className="font-semibold text-slate-900 dark:text-slate-100">L<sub>i</sub></span>: lap pace score</p>
                 <p><span className="font-semibold text-slate-900 dark:text-slate-100">E<sub>i</sub></span>: min(champs,4)/min(maxChamps,4)</p>
+                <p><span className="font-semibold text-slate-900 dark:text-slate-100">Q<sub>i</sub></span>: classified finishing quality</p>
+                <p><span className="font-semibold text-slate-900 dark:text-slate-100">R<sub>i</sub></span>: non-DNF race rate</p>
                 <p className="sm:col-span-2"><span className="font-semibold text-slate-900 dark:text-slate-100">T<sub>i</sub></span>: track bias multiplier</p>
                 </div>
 
                 <div>
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Code form</p>
                   <pre className="overflow-x-auto rounded bg-slate-100 p-3 text-[11px] leading-relaxed text-slate-800 dark:bg-slate-950 dark:text-slate-200">{`score = (
-  0.34*form + 0.18*wins + 0.16*podiums + 0.16*team +
-  0.11*pace + 0.05*experience + winnerBoost + fastLapBoost
+  0.24*form + 0.13*wins + 0.13*podiums + 0.12*team +
+  0.10*pace + 0.03*experience + 0.17*finishQuality +
+  0.08*reliability + winnerBoost + fastLapBoost
 ) * trackBias
 
 probability_i = exp(4*score_i) / sum_j(exp(4*score_j)) * 100`}</pre>

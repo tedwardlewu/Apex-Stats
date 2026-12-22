@@ -44,27 +44,27 @@ export function ConsistencyTable({ compact = false }: { compact?: boolean }) {
   return (
     <div className="rounded-[12px] border border-slate-200/70 bg-white shadow-sm dark:border-slate-700/70 dark:bg-slate-900/80 dark:text-slate-100">
       <div className="border-b border-slate-200/70 p-5 dark:border-slate-700/70">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Driver Consistency Score</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Average result quality and week-to-week stability, shown in a tighter table.</p>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Driver Overall Analysis</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">A balanced measure of finishing quality, reliability, and week-to-week stability.</p>
         <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50/90 p-3 dark:border-slate-700/70 dark:bg-slate-950/40">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">How It Is Calculated</p>
           <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">
-            <span className="font-semibold">Consistency Score</span> = quality score - stability penalty
+            <span className="font-semibold">Overall Score</span> = (finish quality × 50%) + (classified-finish rate × 30%) + (stability × 20%)
           </p>
           <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
-            <span className="font-semibold">Quality score</span> = 100 - (((average finish position - 1) / 19) × 65)
+            <span className="font-semibold">Classified-finish rate</span> = classified finishes / race starts × 100
           </p>
           <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
-            <span className="font-semibold">Stability penalty</span> = the smaller of 28, or position spread × 9
-          </p>
-          <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
-            <span className="font-semibold">Position spread</span> = square root of the average squared gap between each finish position and the driver's average finish position
+            <span className="font-semibold">Stability</span> = 100 - ((position spread / 19) × 100)
           </p>
           <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
-            Better average finishing positions raise the score, while larger race-to-race swings reduce it. The spread penalty is capped at 28 points.
+            Great finishing positions carry the most weight, while DNFs and DSQs lower the classified-finish rate. Position spread checks week-to-week swings.
           </p>
           <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
-            Classified finish positions are used for this score. DNFs and DNS entries are handled separately in the reliability cards instead of being folded into the average-finish formula.
+            DNS entries are excluded. Grid-position gain is not included because the current race-result data does not contain starting-grid positions.
+          </p>
+          <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">
+            DNS entries are excluded. Grid-position gain is not included because the current race-result data does not contain starting-grid positions.
           </p>
         </div>
       </div>
@@ -75,7 +75,7 @@ export function ConsistencyTable({ compact = false }: { compact?: boolean }) {
               <tr className="border-b border-slate-200/70 dark:border-slate-700/70">
                 <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Rank</th>
                 <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Driver</th>
-                <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Score</th>
+                <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Overall</th>
                 <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Avg Pos</th>
                 <th className="px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Rating</th>
               </tr>
