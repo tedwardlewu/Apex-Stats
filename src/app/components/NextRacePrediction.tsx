@@ -369,6 +369,18 @@ export function NextRacePrediction() {
   const sleeper = [...rows]
     .sort((left, right) => (right.score - right.probability / 100) - (left.score - left.probability / 100))[0];
 
+  if (selectedSeason === "2026") {
+    return (
+      <section className="rounded-[16px] border border-slate-200/70 bg-white/85 p-8 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/70">
+        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">Season Status</p>
+        <h2 className="mt-2 text-2xl font-semibold text-slate-900 dark:text-slate-100">The 2026 Season is Complete</h2>
+        <p className="mt-3 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+          All scheduled rounds have concluded. Race predictions are no longer applicable; final championship and race records are available for review.
+        </p>
+      </section>
+    );
+  }
+
   if (!upcomingRace) {
     return (
       <section className="rounded-[16px] border border-slate-200/70 bg-white/85 p-8 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/70">

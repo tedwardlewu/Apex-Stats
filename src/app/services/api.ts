@@ -90,11 +90,11 @@ const mockDrivers2026 = driverArraySchema.parse([
   { id: 9, name: "Fernando Alonso", number: 14, team: "Aston Martin", nationality: "Spain", age: 44, points: 7, wins: 0, podiums: 0, championships: 2, image: "/Driver Images/Alonso.avif" },
   { id: 16, name: "Alexander Albon", number: 23, team: "Williams", nationality: "Thailand", age: 30, points: 5, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Albon.avif" },
   { id: 23, name: "Yuki Tsunoda", number: 22, team: "Racing Bulls", nationality: "Japan", age: 26, points: 1, wins: 0, podiums: 0, championships: 0, image: "/Drivers 2025/Yuki.avif" },
-  { id: 24, name: "Ryo Hirakawa", number: 50, team: "Haas F1 Team", nationality: "Japan", age: 31, points: 1, wins: 0, podiums: 0, championships: 0 },
+  { id: 24, name: "Ryo Hirakawa", number: 50, team: "Haas F1 Team", nationality: "Japan", age: 31, points: 1, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Ryo.png" },
   { id: 10, name: "Lance Stroll", number: 18, team: "Aston Martin", nationality: "Canada", age: 27, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Stroll.avif" },
   { id: 22, name: "Valtteri Bottas", number: 77, team: "Cadillac", nationality: "Finland", age: 36, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Bottas.avif" },
   { id: 21, name: "Sergio Perez", number: 11, team: "Cadillac", nationality: "Mexico", age: 36, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Perez.avif" },
-  { id: 25, name: "Rafael Camara", number: 51, team: "Haas F1 Team", nationality: "Brazil", age: 22, points: 0, wins: 0, podiums: 0, championships: 0 },
+  { id: 25, name: "Rafael Camara", number: 51, team: "Haas F1 Team", nationality: "Brazil", age: 22, points: 0, wins: 0, podiums: 0, championships: 0, image: "/Driver Images/Camra.avif" },
 ]);
 
 const mockDrivers2025 = driverArraySchema.parse([
@@ -122,17 +122,17 @@ const mockDrivers2025 = driverArraySchema.parse([
 ]);
 
 const mockTeams2026 = teamArraySchema.parse([
-  { id: 1, name: "Mercedes", color: "#06B6D4", points: 503, wins: 9, podiums: 18, championships: 8, image: "/Team Images/Mercedes.avif" },
-  { id: 2, name: "Ferrari", color: "#DC2626", points: 358, wins: 2, podiums: 11, championships: 16, image: "/Team Images/Ferrari.avif" },
-  { id: 3, name: "McLaren", color: "#F97316", points: 306, wins: 2, podiums: 7, championships: 10, image: "/Team Images/McLaren.avif" },
-  { id: 4, name: "Red Bull Racing", color: "#1c46ce", points: 224, wins: 0, podiums: 6, championships: 14, image: "/Team Images/Redbull.avif" },
-  { id: 5, name: "Haas F1 Team", color: "#f7f5f5", points: 21, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Haas.avif" },
-  { id: 6, name: "Racing Bulls", color: "#7594c2", points: 83, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Racingbulls.avif" },
-  { id: 7, name: "Audi", color: "#771716", points: 17, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Audi.avif" },
-  { id: 8, name: "Alpine", color: "#2871cb", points: 68, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Alpine.avif" },
-  { id: 9, name: "Williams", color: "#104fb4", points: 11, wins: 0, podiums: 0, championships: 16, image: "/Team Images/Williams.avif" },
+  { id: 1, name: "Mercedes", color: "#06B6D4", points: 736, wins: 9, podiums: 18, championships: 8, image: "/Team Images/Mercedes.avif" },
+  { id: 2, name: "Ferrari", color: "#DC2626", points: 545, wins: 2, podiums: 11, championships: 16, image: "/Team Images/Ferrari.avif" },
+  { id: 3, name: "McLaren", color: "#F97316", points: 484, wins: 2, podiums: 7, championships: 10, image: "/Team Images/McLaren.avif" },
+  { id: 4, name: "Red Bull Racing", color: "#1c46ce", points: 485, wins: 0, podiums: 6, championships: 14, image: "/Team Images/Redbull.avif" },
+  { id: 5, name: "Haas F1 Team", color: "#f7f5f5", points: 32, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Haas.avif" },
+  { id: 6, name: "Racing Bulls", color: "#7594c2", points: 116, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Racingbulls.avif" },
+  { id: 7, name: "Audi", color: "#771716", points: 29, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Audi.avif" },
+  { id: 8, name: "Alpine", color: "#2871cb", points: 89, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Alpine.avif" },
+  { id: 9, name: "Williams", color: "#104fb4", points: 16, wins: 0, podiums: 0, championships: 16, image: "/Team Images/Williams.avif" },
   { id: 10, name: "Cadillac", color: "#444749", points: 0, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Cadillac.avif" },
-  { id: 11, name: "Aston Martin", color: "#10853b", points: 3, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Aston.avif" },
+  { id: 11, name: "Aston Martin", color: "#10853b", points: 7, wins: 0, podiums: 0, championships: 0, image: "/Team Images/Aston.avif" },
 ]);
 
 const mockTeams2025 = teamArraySchema.parse([
@@ -251,7 +251,8 @@ function withDerivedTeamResults(teams: Team[], season: string) {
   const { teamTallies } = buildSeasonOutcomeTallies(season);
 
   return teamArraySchema.parse(teams.map((team) => {
-    const tallies = teamTallies.get(getCanonicalTeamName(team.name));
+    const canonicalTeamName = getCanonicalTeamName(team.name);
+    const tallies = teamTallies.get(canonicalTeamName);
 
     return {
       ...team,

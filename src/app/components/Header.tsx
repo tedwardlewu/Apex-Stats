@@ -164,7 +164,22 @@ export function Header() {
           </div>
         </div>
 
-        {upcomingRace ? (
+        {selectedSeason === "2026" ? (
+          <div
+            className="mt-4 rounded-2xl border border-white/25 px-5 py-4 backdrop-blur-sm"
+            style={{
+              backgroundImage:
+                `linear-gradient(90deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.4) 52%, rgba(15, 23, 42, 0.28) 100%), url("${encodeURI(upcomingRaceBanner)}")`,
+              backgroundSize: upcomingRaceBannerSize,
+              backgroundPosition: upcomingRaceBannerPosition,
+              backgroundRepeat: "no-repeat",
+            }}
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-100">2026 FIA Formula One World Championship</p>
+            <h2 className="mt-1 text-3xl font-black tracking-tight md:text-4xl">The 2026 Season is Complete</h2>
+            <p className="mt-1 text-sm text-red-100">All scheduled rounds have concluded. Final classification and race records are available for review.</p>
+          </div>
+        ) : upcomingRace ? (
           <div
             className="mt-4 rounded-2xl border border-white/25 px-5 py-4 backdrop-blur-sm"
             style={{
